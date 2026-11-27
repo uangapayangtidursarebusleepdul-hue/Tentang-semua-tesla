@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TESLA. — Technology Showcase</title>
+  <style>
+    :root {
+      --accent: #ef233c;
+      --accent-2: #ff6b6b;
+      --accent-rgb: 239, 35, 60;
+      --bg-base: #07090e;
+      --bg-grad-1: rgba(239, 35, 60, 0.22);
+      --bg-grad-2: rgba(56, 189, 248, 0.12);
+      --glass: rgba(18, 22, 33, 0.68);
+      --glass-strong: rgba(24, 30, 44, 0.85);
+      --glass-hover: rgba(34, 42, 62, 0.75);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-hi: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --text-dim: #cbd5e1;
+      --text-muted: #7c8798;
+      --shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #eef2f7;
+      --bg-grad-1: rgba(239, 35, 60, 0.14);
+      --bg-grad-2: rgba(14, 165, 233, 0.14);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-hover: rgba(241, 245, 249, 0.95);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hi: rgba(15, 23, 42, 0.2);
+      --text: #0f172a;
+      --text-dim: #334155;
+      --text-muted: #64748b;
+      --shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 12%, var(--bg-grad-1), transparent 46%),
+        radial-gradient(circle at 85% 28%, var(--bg-grad-2), transparent 48%),
+        radial-gradient(circle at 50% 95%, rgba(var(--accent-rgb), 0.12), transparent 52%);
+      transition: background 0.6s ease;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(128, 128, 128, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(128, 128, 128, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.32em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+    }
+
+    .theme-btn {
+      background: var(--glass-strong);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .hero {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.12);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.8vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, var(--text) 35%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-dim);
+      font-size: 0.96rem;
+      max-width: 60ch;
+    }
+
+    .stage-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      z-index: 2;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      height: 275px;
+      width: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.15), transparent 72%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #techCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-pill {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .stage-bar {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .stage-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stage-tagline {
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+    }
+
+    .slider-box label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .slider-box input[type="range"] {
+      width: 110px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 36px;
+      text-align: right;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .menu-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .menu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-head span:first-child {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .menu-head span:last-child {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .tech-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .tech-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 14px;
+      color: inherit;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 36px 1fr 22px;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tech-btn:hover {
+      background: var(--glass-hover);
+      border-color: var(--border);
+      transform: translateY(-1px);
+    }
+
+    .tech-btn.active {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.04));
+      border-color: rgba(var(--accent-rgb), 0.45);
+      box-shadow: 0 8px 24px -6px rgba(var(--accent-rgb), 0.25);
+    }
+
+    .tech-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.22s ease;
+    }
+
+    .tech-btn.active .tech-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tech-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tech-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tech-arrow {
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: transform 0.2s ease, color 0.2s ease;
+      text-align: right;
+    }
+
+    .tech-btn.active .tech-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .detail-card {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .detail-card.switching {
+      opacity: 0.4;
+      transform: translateY(6px);
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-title {
+      font-size: clamp(1.7rem, 4vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .detail-badge-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+    }
+
+    .detail-intro {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metric-box {
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-box strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .info-block {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .info-block h3 {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .info-block p {
+      font-size: 0.91rem;
+      color: var(--text-dim);
+    }
+
+    .safety-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+      background: rgba(var(--accent-rgb), 0.08);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+      .canvas-wrap {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg"></div>
+  <div class="ambient-grid"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">TESLA<span>.</span></a>
+      <div class="top-actions">
+        <span class="top-badge" id="topBadge">01 / 04</span>
+        <button class="theme-btn" id="themeToggle">☀ Mode Terang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Innovation in Motion</div>
+      <h1>Engineering a future forward.</h1>
+      <p>
+        Kenali teknologi utama Tesla—dari sistem bantuan berkendara berbasis visi dan AI,
+        robot humanoid, hingga ekosistem penyimpanan energi. Pilih salah satu teknologi untuk
+        mempelajari cara kerja, komponen utama, tujuan, dan manfaatnya.
+      </p>
+    </section>
+
+    <section class="stage-card">
+      <div class="canvas-wrap">
+        <canvas id="techCanvas"></canvas>
+        <div class="stage-pill">
+          <span class="pulse-dot"></span>
+          <span id="hudText">VISION TELEMETRY ACTIVE</span>
+        </div>
+      </div>
+      <div class="stage-bar">
+        <div>
+          <div class="stage-kicker" id="stageKicker">01 / DRIVER ASSISTANCE</div>
+          <div class="stage-tagline" id="stageTagline">Awareness for the road.</div>
+        </div>
+        <div class="slider-box">
+          <label for="simSlider" id="sliderLabel">Sensor Span</label>
+          <input type="range" id="simSlider" min="20" max="100" value="70" />
+          <span class="slider-val" id="sliderVal">70%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="menu-card">
+        <div class="menu-head">
+          <span>Explore Technology</span>
+          <span>SELECT ↗</span>
+        </div>
+        <ul class="tech-list" id="techList"></ul>
+      </aside>
+
+      <article class="detail-card" id="detailCard">
+        <div class="detail-top">
+          <h2 class="detail-title" id="detailTitle">Autopilot</h2>
+          <span class="detail-badge-num" id="detailNum">MODULE 01</span>
+        </div>
+
+        <p class="detail-intro" id="detailIntro"></p>
+
+        <div class="metrics-row" id="metricsRow"></div>
+
+        <div class="pill-row" id="pillRow"></div>
+
+        <div class="info-block">
+          <h3>Komponen &amp; Cara Kerja</h3>
+          <p id="detailHow"></p>
+        </div>
+
+        <div class="info-block">
+          <h3>Fungsi &amp; Tujuan</h3>
+          <p id="detailPurpose"></p>
+        </div>
+
+        <div class="info-block">
+          <h3>Manfaat &amp; Penerapan</h3>
+          <p id="detailBenefit"></p>
+        </div>
+
+        <div class="safety-box" id="detailNote"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>TESLA TECHNOLOGY SHOWCASE</span>
+    <span>Interactive Glass UI • Educational Use Only</span>
+  </footer>
+
+  <script>
+    const items = [
+      {
+        num: "01",
+        title: "Autopilot",
+        subtitle: "Driver assistance & awareness",
+        kicker: "01 / DRIVER ASSISTANCE",
+        tagline: "Awareness for the road.",
+        hud: "VISION TELEMETRY ACTIVE",
+        sliderLabel: "Radar Span",
+        accent: "#ef233c",
+        accentRgb: "239, 35, 60",
+        grad1: "rgba(239, 35, 60, 0.24)",
+        grad2: "rgba(56, 189, 248, 0.14)",
+        metrics: [
+          { k: "Arsitektur", v: "Tesla Vision 360°" },
+          { k: "Fitur Inti", v: "TACC & Autosteer" },
+          { k: "Status", v: "Driver Supervised" }
+        ],
+        intro:
+          "Tesla Autopilot adalah rangkaian fitur bantuan pengemudi yang dirancang untuk mengurangi beban tugas rutin selama perjalanan. Sistem membantu mengatur kecepatan dan arah kendaraan dalam situasi yang didukung, sambil pengemudi tetap bertanggung jawab penuh dan harus terus memperhatikan jalan.",
+        pills: ["Traffic-Aware Cruise Control", "Autosteer", "Camera-based perception"],
+        how:
+          "Kamera eksternal memantau kondisi sekitar. Komputer kendaraan memproses data visual untuk mengenali kendaraan lain, marka jalan, dan objek. Traffic-Aware Cruise Control membantu mengatur kecepatan dan jarak dengan kendaraan di depan; Autosteer membantu menjaga kendaraan tetap berada pada jalur yang terdeteksi.",
+        purpose:
+          "Membantu pengemudi pada tugas berkendara yang berulang, seperti menjaga kecepatan, jarak, dan posisi kendaraan di jalur. Tujuannya adalah menghadirkan pengalaman berkendara yang lebih nyaman serta dukungan keselamatan saat fitur dan kondisi jalan memungkinkan.",
+        benefit:
+          "Dapat mengurangi kelelahan pada perjalanan tertentu, membantu menjaga jarak dengan kendaraan depan, dan memberi dukungan saat mengikuti jalur. Fitur yang tersedia berbeda tergantung model, perangkat keras, wilayah, dan versi perangkat lunak kendaraan.",
+        note:
+          "Catatan keselamatan: Autopilot merupakan fitur bantuan pengemudi, bukan sistem otonom. Pengemudi harus selalu aktif mengawasi dan siap mengambil alih kendali."
+      },
+      {
+        num: "02",
+        title: "Full Self-Driving",
+        subtitle: "AI-powered driving capability",
+        kicker: "02 / NEURAL NAVIGATION",
+        tagline: "End-to-end neural intelligence.",
+        hud: "FSD NEURAL NET • 3D VECTOR",
+        sliderLabel: "Path Horizon",
+        accent: "#38bdf8",
+        accentRgb: "56, 189, 248",
+        grad1: "rgba(56, 189, 248, 0.25)",
+        grad2: "rgba(99, 102, 241, 0.16)",
+        metrics: [
+          { k: "Model AI", v: "End-to-End Neural Net" },
+          { k: "Pemetaan", v: "Real-Time 3D Occupancy" },
+          { k: "Pembaruan", v: "Over-The-Air (OTA)" }
+        ],
+        intro:
+          "Full Self-Driving (Supervised) memperluas kemampuan bantuan berkendara ke lingkungan perkotaan yang kompleks. Jaringan saraf tiruan end-to-end memproses video kamera secara langsung untuk mengenali persimpangan, lampu lalu lintas, dan merencanakan manuver belok.",
+        pills: ["End-to-End Neural Networks", "Navigate on Autopilot", "Auto Lane Change & Park"],
+        how:
+          "Delapan kamera eksternal menghasilkan pandangan 360 derajat yang digabungkan menjadi ruang vektor 3D secara real-time. Komputer FSD memprediksi lintasan objek di sekitar dan merencanakan jalur kendaraan tanpa bergantung pada peta HD statis.",
+        purpose:
+          "Menangani navigasi titik-ke-titik di jalan raya maupun jalan kota, termasuk berpindah jalur secara otomatis, mengenali rambu berhenti, dan bermanuver di persimpangan di bawah pengawasan aktif pengemudi.",
+        benefit:
+          "Menyederhanakan navigasi rute padat dan parkir otomatis di ruang sempit, sekaligus terus berkembang melalui pembaruan perangkat lunak berkala.",
+        note:
+          "Catatan keselamatan: Full Self-Driving (Supervised) tidak membuat kendaraan sepenuhnya otonom. Pengemudi wajib tetap memegang kemudi dan siap melakukan intervensi kapan saja."
+      },
+      {
+        num: "03",
+        title: "Robotics",
+        subtitle: "Humanoid robot development",
+        kicker: "03 / AUTONOMOUS HUMANOID",
+        tagline: "General-purpose physical AI.",
+        hud: "OPTIMUS KINEMATICS • ACTIVE",
+        sliderLabel: "Joint Torque",
+        accent: "#a855f7",
+        accentRgb: "168, 85, 247",
+        grad1: "rgba(168, 85, 247, 0.24)",
+        grad2: "rgba(236, 72, 153, 0.14)",
+        metrics: [
+          { k: "Aktuator", v: "28 Structural Actuators" },
+          { k: "Ketangkasan", v: "11-DoF Tactile Hands" },
+          { k: "Otak AI", v: "Tesla FSD Inference" }
+        ],
+        intro:
+          "Tesla Optimus adalah robot humanoid bipedal serbaguna yang dirancang untuk mengambil alih tugas-tugas fisik yang berulang atau berisiko tinggi bagi manusia—memanfaatkan arsitektur AI dan sistem visi yang sama dengan kendaraan Tesla.",
+        pills: ["28 Structural Actuators", "11-DoF Tactile Hands", "Tesla AI Inference Chip"],
+        how:
+          "Menggunakan aktuator rotari dan linear rancangan khusus yang dipadukan dengan sensor gaya serta posisi pada setiap sendi. Kamera visi memetakan lingkungan sekitar secara real-time untuk menjaga keseimbangan dinamis dan memanipulasi objek presisi.",
+        purpose:
+          "Menciptakan asisten fisik otonom yang mampu beroperasi di lingkungan buatan manusia—seperti lini perakitan pabrik, logistik pergudangan, hingga bantuan tugas harian.",
+        benefit:
+          "Meningkatkan efisiensi operasional dan keselamatan kerja dengan mengalihkan pekerjaan berat atau berulang ke sistem robotik yang dapat beroperasi secara konsisten.",
+        note:
+          "Catatan pengembangan: Platform Tesla Optimus terus menjalani pengujian bertahap pada fasilitas manufaktur internal untuk menyempurnakan ketangkasan dan keandalan."
+      },
+      {
+        num: "04",
+        title: "Energy",
+        subtitle: "Power generation & storage",
+        kicker: "04 / CLEAN GRID ECOSYSTEM",
+        tagline: "Generate, store, and sustain.",
+        hud: "MICROGRID SYNC • OPTIMAL",
+        sliderLabel: "Solar Output",
+        accent: "#10b981",
+        accentRgb: "16, 185, 129",
+        grad1: "rgba(16, 185, 129, 0.24)",
+        grad2: "rgba(59, 130, 246, 0.14)",
+        metrics: [
+          { k: "Penyimpanan", v: "Powerwall & Megapack" },
+          { k: "Pembangkit", v: "Solar Roof & Panels" },
+          { k: "Kontrol", v: "Autobidder Energy AI" }
+        ],
+        intro:
+          "Ekosistem Tesla Energy mengintegrasikan pembangkitan tenaga surya, penyimpanan baterai skala rumah tangga maupun utilitas, serta perangkat lunak manajemen energi cerdas untuk mengurangi ketergantungan pada bahan bakar fosil.",
+        pills: ["Powerwall & Megapack", "Solar Roof & Panels", "Autobidder Energy AI"],
+        how:
+          "Panel surya menangkap energi matahari dan menyimpannya ke dalam baterai berkapasitas tinggi (Powerwall untuk rumah, Megapack untuk jaringan listrik). Perangkat lunak pintar mengatur pengisian dan pelepasan daya secara otomatis berdasarkan pola konsumsi.",
+        purpose:
+          "Menyediakan cadangan daya listrik tanpa jeda saat terjadi pemadaman, menstabilkan beban puncak jaringan listrik, dan memaksimalkan pemanfaatan energi terbarukan sepanjang hari.",
+        benefit:
+          "Menekan biaya listrik jangka panjang, menjaga pasokan daya rumah tetap menyala saat mati lampu, serta mempercepat transisi menuju jaringan listrik bersih.",
+        note:
+          "Catatan sistem: Kapasitas penyimpanan dan output daya aktual bergantung pada konfigurasi unit, kondisi instalasi, serta regulasi kelistrikan setempat."
+      }
+    ];
+
+    let activeIdx = 0;
+    let simVal = 70;
+
+    const root = document.documentElement;
+    const techList = document.getElementById("techList");
+    const detailCard = document.getElementById("detailCard");
+    const simSlider = document.getElementById("simSlider");
+    const sliderVal = document.getElementById("sliderVal");
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "🌙 Mode Gelap" : "☀ Mode Terang";
+    });
+
+    function renderMenu() {
+      techList.innerHTML = items
+        .map(
+          (item, i) => `
+          <li>
+            <button class="tech-btn ${i === activeIdx ? "active" : ""}" data-i="${i}">
+              <span class="tech-num">${item.num}</span>
+              <span>
+                <span class="tech-title">${item.title}</span>
+                <span class="tech-sub">${item.subtitle}</span>
+              </span>
+              <span class="tech-arrow">↗</span>
+            </button>
+          </li>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".tech-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectItem(Number(btn.dataset.i)));
+      });
+    }
+
+    function selectItem(i) {
+      activeIdx = i;
+      const item = items[i];
+
+      root.style.setProperty("--accent", item.accent);
+      root.style.setProperty("--accent-rgb", item.accentRgb);
+      root.style.setProperty("--bg-grad-1", item.grad1);
+      root.style.setProperty("--bg-grad-2", item.grad2);
+
+      renderMenu();
+      detailCard.classList.add("switching");
+
+      document.getElementById("topBadge").textContent = `${item.num} / 04`;
+      document.getElementById("stageKicker").textContent = item.kicker;
+      document.getElementById("stageTagline").textContent = item.tagline;
+      document.getElementById("hudText").textContent = item.hud;
+      document.getElementById("sliderLabel").textContent = item.sliderLabel;
+
+      setTimeout(() => {
+        document.getElementById("detailTitle").textContent = item.title;
+        document.getElementById("detailNum").textContent = `MODULE ${item.num}`;
+        document.getElementById("detailIntro").textContent = item.intro;
+        document.getElementById("metricsRow").innerHTML = item.metrics
+          .map((m) => `<div class="metric-box"><span>${m.k}</span><strong>${m.v}</strong></div>`)
+          .join("");
+        document.getElementById("pillRow").innerHTML = item.pills
+          .map((p) => `<span class="pill">${p}</span>`)
+          .join("");
+        document.getElementById("detailHow").textContent = item.how;
+        document.getElementById("detailPurpose").textContent = item.purpose;
+        document.getElementById("detailBenefit").textContent = item.benefit;
+        document.getElementById("detailNote").textContent = item.note;
+        detailCard.classList.remove("switching");
+      }, 140);
+    }
+
+    simSlider.addEventListener("input", (e) => {
+      simVal = Number(e.target.value);
+      sliderVal.textContent = `${simVal}%`;
+    });
+
+    const canvas = document.getElementById("techCanvas");
+    const ctx = canvas.getContext("2d");
+    let frame = 0;
+
+    function fitCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", fitCanvas);
+    fitCanvas();
+
+    function draw() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const color = items[activeIdx].accent;
+
+      ctx.clearRect(0, 0, w, h);
+
+      if (activeIdx === 0) {
+        const spread = 120 + simVal * 0.8;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(cx - 26, h * 0.22);
+        ctx.lineTo(cx - spread, h * 0.92);
+        ctx.moveTo(cx + 26, h * 0.22);
+        ctx.lineTo(cx + spread, h * 0.92);
+        ctx.stroke();
+
+        for (let r = 0; r < 3; r++) {
+          const prog = ((frame * 0.015 + r / 3) % 1);
+          const rad = prog * (90 + simVal);
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = (1 - prog) * 0.55;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, h * 0.82, rad, Math.PI * 1.18, Math.PI * 1.82);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.roundRect(cx - 16, h * 0.78, 32, 22, 6);
+        ctx.fill();
+      } else if (activeIdx === 1) {
+        const count = 20;
+        const rx = 70 + simVal * 0.65;
+        const ry = 42 + simVal * 0.35;
+        for (let i = 0; i < count; i++) {
+          const a = (i / count) * Math.PI * 2 + frame * 0.01;
+          const x = cx + Math.cos(a) * rx;
+          const y = cy + Math.sin(a) * ry;
+          const b = ((i + 5) / count) * Math.PI * 2 - frame * 0.008;
+          const x2 = cx + Math.cos(b) * (rx * 0.6);
+          const y2 = cy + Math.sin(b) * (ry * 0.6);
+
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.25;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          ctx.globalAlpha = 0.9;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      } else if (activeIdx === 2) {
+        const rings = 4;
+        for (let i = 1; i <= rings; i++) {
+          const rad = i * (14 + simVal * 0.14);
+          ctx.strokeStyle = color;
+          ctx.globalAlpha = 0.2 + i * 0.12;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, frame * 0.015 * (i % 2 ? 1 : -1), frame * 0.015 * (i % 2 ? 1 : -1) + Math.PI * 1.35);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let x = 24; x < w - 24; x += 4) {
+          const amp = (14 + simVal * 0.35) * Math.sin(((x - 24) / (w - 48)) * Math.PI);
+          const y = cy + Math.sin(x * 0.03 + frame * 0.05) * amp;
+          if (x === 24) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      frame++;
+      requestAnimationFrame(draw);
+    }
+
+    renderMenu();
+    selectItem(0);
+    draw();
+  </script>
+</body>
+</html>
